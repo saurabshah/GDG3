@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darwin IT Solutions - Your Local IT Partner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A lighter, more modern background color */
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            text-align: center;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-hero {
+            background-image: linear-gradient(to right, #4a90e2, #50c4ed);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pop-up message modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4" id="modalTitle"></h3>
+            <p id="modalMessage" class="text-gray-600 mb-6"></p>
+            <button onclick="closeModal()" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">Close</button>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-xl rounded-b-3xl p-4 md:p-6">
+        <nav class="container mx-auto flex justify-between items-center flex-wrap">
+            <a href="#home" class="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+                Darwin IT Solutions
+            </a>
+            <div class="flex items-center space-x-4 md:space-x-6 mt-2 md:mt-0">
+                <a href="#services" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Services</a>
+                <a href="#about" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About</a>
+                <a href="#contact" class="px-5 py-2 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">Contact Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 space-y-16">
+
+        <!-- Hero Section -->
+        <section id="home" class="gradient-hero text-white rounded-3xl p-8 md:p-16 flex flex-col items-center text-center shadow-2xl">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fade-in">Your Trusted IT Partner in Darwin</h1>
+            <p class="text-lg md:text-xl max-w-3xl mb-8 opacity-90 animate-fade-in delay-200">
+                Providing reliable and proactive IT solutions tailored for the unique needs of Northern Territory businesses, from the city to remote sites.
+            </p>
+            <a href="#contact" class="px-8 py-4 bg-white text-blue-600 font-bold text-lg rounded-full shadow-lg hover:bg-gray-200 transition duration-300 transform hover:scale-105">
+                Get a Free Consultation
+            </a>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-12">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-10">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service Card 1: Managed IT Services -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 transition-transform duration-300 card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM5 9a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Managed IT Services</h3>
+                    <p class="text-gray-600">Proactive support and maintenance to keep your systems running smoothly 24/7, minimizing downtime and maximizing productivity.</p>
+                </div>
+
+                <!-- Service Card 2: Cybersecurity -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 transition-transform duration-300 card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 2a1 1 0 00-1 1v1h2V3a1 1 0 00-1-1zM5 5a3 3 0 013-3h4a3 3 0 013 3v2h2a1 1 0 011 1v2a1 1 0 01-1 1h-1v1a3 3 0 01-3 3H7a3 3 0 01-3-3v-1H3a1 1 0 01-1-1V7a1 1 0 011-1h2V5z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Cybersecurity & Data Protection</h3>
+                    <p class="text-gray-600">Shield your business from evolving threats with robust security, firewall management, and disaster recovery solutions.</p>
+                </div>
+
+                <!-- Service Card 3: Cloud Solutions -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 transition-transform duration-300 card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM12 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Cloud Solutions & Migration</h3>
+                    <p class="text-gray-600">Seamlessly transition your business to the cloud, improving collaboration, accessibility, and scalability with services like Microsoft 365.</p>
+                </div>
+
+                <!-- Service Card 4: IT Support -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-200 transition-transform duration-300 card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 1a9 9 0 019 9c0 4.418-3.582 8-8 8s-8-3.582-8-8c0-4.418 3.582-8 8-8zM10 5a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">IT Support & Consulting</h3>
+                    <p class="text-gray-600">Expert advice and on-demand support to solve your technical issues and develop a clear, effective IT strategy for your business.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-12">
+            <div class="bg-gray-100 rounded-3xl p-8 md:p-12 shadow-inner">
+                <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">About Us</h2>
+                <p class="text-center text-lg text-gray-700 max-w-4xl mx-auto">
+                    As a locally-owned and operated IT consultancy based in Darwin, we understand the unique challenges and opportunities of the Northern Territory. Our mission is to provide personalized, transparent, and effective IT solutions that empower local businesses to thrive in a digital-first world. We're not just a service provider; we're your partner in technology, committed to your success.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-12">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-10">Get in Touch</h2>
+            <div class="bg-white p-8 rounded-3xl shadow-xl max-w-2xl mx-auto border border-gray-200">
+                <p class="text-center text-gray-600 mb-6">Fill out the form below and we'll get back to you within one business day.</p>
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="company" class="block text-gray-700 font-semibold mb-2">Company Name</label>
+                        <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 font-semibold mb-2">Your Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16 rounded-t-3xl text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Darwin IT Solutions. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const messageModal = document.getElementById('messageModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            console.log("Form submission simulated.");
+            const name = document.getElementById('name').value;
+            
+            modalTitle.textContent = "Thank You!";
+            modalMessage.textContent = `Hello ${name}, your message has been sent. We will be in touch shortly.`;
+            messageModal.classList.add('active');
+
+            contactForm.reset();
+        });
+
+        function closeModal() {
+            messageModal.classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>
